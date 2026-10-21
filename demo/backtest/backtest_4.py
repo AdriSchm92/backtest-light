@@ -38,41 +38,41 @@ import numpy as np
 import pandas as pd
 
 # Add the project root directory to Python path
-project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src_path = os.path.join(project_root, 'src')
 sys.path.append(project_root)
 sys.path.append(src_path)
 
 # Local modules imports
-from helper_functions import (
+from btlight.helper_functions import (
     load_pickle,
     load_data_spi,
 )
-from estimation.covariance import Covariance
-from estimation.expected_return import ExpectedReturn
-from optimization.optimization import (
+from btlight.estimation.covariance import Covariance
+from btlight.estimation.expected_return import ExpectedReturn
+from btlight.optimization.optimization import (
     MeanVariance,
     LeastSquares,
 )
-from backtesting.backtest_item_builder.bib_classes import (
+from btlight.backtesting.backtest_item_builder.bib_classes import (
     SelectionItemBuilder,
     OptimizationItemBuilder,
 )
-from backtesting.backtest_item_builder.bibfn_selection import (
+from btlight.backtesting.backtest_item_builder.bibfn_selection import (
     bibfn_selection_NA,                                          # NEW
 )
-from backtesting.backtest_item_builder.bibfn_optimization_data import (
+from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import (
     bibfn_return_series,
     bibfn_bm_series,
 )
-from backtesting.backtest_item_builder.bibfn_constraints import (
+from btlight.backtesting.backtest_item_builder.bibfn_constraints import (
     bibfn_budget_constraint,
     bibfn_box_constraints,
     bibfn_bm_relative_upper_bounds,                              # NEW
 )
-from backtesting.backtest_data import BacktestData
-from backtesting.backtest_service import BacktestService
-from backtesting.backtest import Backtest
+from btlight.backtesting.backtest_data import BacktestData
+from btlight.backtesting.backtest_service import BacktestService
+from btlight.backtesting.backtest import Backtest
 
 
 
@@ -82,8 +82,9 @@ from backtesting.backtest import Backtest
 # Constants
 # --------------------------------------------------------------------------
 
-PATH_TO_DATA = '...'     # <change this to your path to data>
-SAVE_PATH = '...'        # <change this to your path where you want to store the backtest>
+
+PATH_TO_DATA = os.path.join(project_root, "data") # <change this to your path to data>
+SAVE_PATH = os.path.join(project_root, "backtests") # <change this to your path where you want to store the backtest>
 WIDTH_3Y = 365 * 3       # Notice that we use 365 days bcs the dataset also contains weekends and holidays
 
 
@@ -98,8 +99,8 @@ WIDTH_3Y = 365 * 3       # Notice that we use 365 days bcs the dataset also cont
 
 
 # Load market and jkp data from parquet files
-market_data = pd.read_parquet(path = f'{PATH_TO_DATA}market_data.parquet')
-jkp_data = pd.read_parquet(path = f'{PATH_TO_DATA}jkp_data.parquet')
+market_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "market_data.parquet"))
+jkp_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "jkp_data.parquet"))
 
 
 # Inspect the data

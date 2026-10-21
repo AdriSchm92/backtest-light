@@ -36,38 +36,38 @@ import pandas as pd
 import empyrical as ep
 
 # Add the project root directory to Python path
-project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src_path = os.path.join(project_root, 'src')
 sys.path.append(project_root)
 sys.path.append(src_path)
 
 # Local modules imports
-from helper_functions import (
+from btlight.helper_functions import (
     load_pickle,
     load_data_spi,
 )
-from estimation.covariance import Covariance
-from estimation.expected_return import ExpectedReturn
-from optimization.optimization import MeanVariance
-from backtesting.backtest_item_builder.bib_classes import (
+from btlight.estimation.covariance import Covariance
+from btlight.estimation.expected_return import ExpectedReturn
+from btlight.optimization.optimization import MeanVariance
+from btlight.backtesting.backtest_item_builder.bib_classes import (
     SelectionItemBuilder,
     OptimizationItemBuilder,
 )
-from backtesting.backtest_item_builder.bibfn_selection import (
+from btlight.backtesting.backtest_item_builder.bibfn_selection import (
     bibfn_selection_gaps,                                          # NEW
     bibfn_selection_min_volume,                                    # NEW
 )
-from backtesting.backtest_item_builder.bibfn_optimization_data import (
+from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import (
     bibfn_return_series,
 )
-from backtesting.backtest_item_builder.bibfn_constraints import (
+from btlight.backtesting.backtest_item_builder.bibfn_constraints import (
     bibfn_budget_constraint,
     bibfn_box_constraints,
     bibfn_size_dependent_upper_bounds,                             # NEW
 )
-from backtesting.backtest_data import BacktestData
-from backtesting.backtest_service import BacktestService
-from backtesting.backtest import Backtest
+from btlight.backtesting.backtest_data import BacktestData
+from btlight.backtesting.backtest_service import BacktestService
+from btlight.backtesting.backtest import Backtest
 
 
 
