@@ -33,36 +33,22 @@ import pandas as pd
 
 # Add the project root directory to Python path
 project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The three dirname() calls move three directory levels upwards to define project_root, from which any subfolder or file can be accessed using its relative path.
 src_path = os.path.join(project_root, 'src')
 sys.path.append(project_root)
 sys.path.append(src_path)
 
 # Local modules imports
-from btlight.helper_functions import (
-    load_data_msci,
-    load_pickle,                                            # NEW
-)
+from btlight.helper_functions import load_data_msci, load_pickle # NEW
 from btlight.estimation.covariance import Covariance
 from btlight.estimation.expected_return import ExpectedReturn
 from btlight.optimization.optimization import MeanVariance
 from btlight.backtesting.backtest import Backtest
 from btlight.backtesting.backtest_service import BacktestService
-from btlight.backtesting.backtest_item_builder.bib_classes import (
-    OptimizationItemBuilder,
-    SelectionItemBuilder,                                   # NEW
-)
-from btlight.backtesting.backtest_item_builder.bibfn_selection import (
-    bibfn_selection_data_random,
-)                                                           # NEW
-    
-from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import (
-    bibfn_return_series,
-)
-
-from btlight.backtesting.backtest_item_builder.bibfn_constraints import (
-    bibfn_budget_constraint,                                # NEW
-    bibfn_box_constraints,                                  # NEW
-)
+from btlight.backtesting.backtest_item_builder.bib_classes import OptimizationItemBuilder, SelectionItemBuilder # NEW
+from btlight.backtesting.backtest_item_builder.bibfn_selection import bibfn_selection_data_random # NEW
+from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import bibfn_return_series
+from btlight.backtesting.backtest_item_builder.bibfn_constraints import bibfn_budget_constraint, bibfn_box_constraints # NEW
 
 
 
@@ -266,7 +252,7 @@ bs.optimization.constraints.budget
 # --------------------------------------------------------------------------
 
 # Load previous backtest from pickle file
-save_path = ''  # <change this to your path>
+save_path = os.path.join(project_root, "backtests") # <change this to your path>
 bt_mv = load_pickle(filename='demo_backtest_1_mv.pkl', path=save_path)
 
 

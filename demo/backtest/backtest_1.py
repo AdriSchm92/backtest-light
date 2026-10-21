@@ -32,6 +32,7 @@ import pandas as pd
 
 # Add the project root directory to Python path
 project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The three dirname() calls move three directory levels upwards to define project_root, from which any subfolder or file can be accessed using its relative path.
 src_path = os.path.join(project_root, 'src')
 sys.path.append(project_root)
 sys.path.append(src_path)
@@ -189,7 +190,7 @@ bt_mv.run(bs=bs)
 # Save backtest as pickle file
 # --------------------------------------------------------------------------
 
-save_path = ''  # <change this to your path>
+save_path = os.path.join(project_root, "backtests")  # <change this to your path>
 bt_mv.save(path=save_path, filename='demo_backtest_1_mv.pkl')
 
 

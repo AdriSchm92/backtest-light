@@ -39,37 +39,20 @@ import pandas as pd
 
 # Add the project root directory to Python path
 project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The three dirname() calls move three directory levels upwards to define project_root, from which any subfolder or file can be accessed using its relative path.
 src_path = os.path.join(project_root, 'src')
 sys.path.append(project_root)
 sys.path.append(src_path)
 
 # Local modules imports
-from btlight.helper_functions import (
-    load_pickle,
-    load_data_spi,
-)
+from btlight.helper_functions import load_pickle, load_data_spi
 from btlight.estimation.covariance import Covariance
 from btlight.estimation.expected_return import ExpectedReturn
-from btlight.optimization.optimization import (
-    MeanVariance,
-    LeastSquares,
-)
-from btlight.backtesting.backtest_item_builder.bib_classes import (
-    SelectionItemBuilder,
-    OptimizationItemBuilder,
-)
-from btlight.backtesting.backtest_item_builder.bibfn_selection import (
-    bibfn_selection_NA,                                          # NEW
-)
-from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import (
-    bibfn_return_series,
-    bibfn_bm_series,
-)
-from btlight.backtesting.backtest_item_builder.bibfn_constraints import (
-    bibfn_budget_constraint,
-    bibfn_box_constraints,
-    bibfn_bm_relative_upper_bounds,                              # NEW
-)
+from btlight.optimization.optimization import MeanVariance, LeastSquares
+from btlight.backtesting.backtest_item_builder.bib_classes import SelectionItemBuilder, OptimizationItemBuilder
+from btlight.backtesting.backtest_item_builder.bibfn_selection import bibfn_selection_NA # NEW
+from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import bibfn_return_series, bibfn_bm_series
+from btlight.backtesting.backtest_item_builder.bibfn_constraints import bibfn_budget_constraint, bibfn_box_constraints, bibfn_bm_relative_upper_bounds # NEW
 from btlight.backtesting.backtest_data import BacktestData
 from btlight.backtesting.backtest_service import BacktestService
 from btlight.backtesting.backtest import Backtest

@@ -30,6 +30,7 @@ import pandas as pd
 
 # Add the project root directory to Python path
 project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# The three dirname() calls move three directory levels upwards to define project_root, from which any subfolder or file can be accessed using its relative path.
 src_path = os.path.join(project_root, 'src')
 sys.path.append(project_root)
 sys.path.append(src_path)
@@ -38,13 +39,8 @@ sys.path.append(src_path)
 from btlight.helper_functions import load_data_msci
 from btlight.optimization.constraints import Constraints
 from btlight.optimization.optimization import LeastSquares
-from btlight.backtesting.backtest_item_builder.bib_classes import (
-    OptimizationItemBuilder,
-)
-from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import (
-    bibfn_return_series,
-    bibfn_bm_series,                                        # NEW
-)
+from btlight.backtesting.backtest_item_builder.bib_classes import OptimizationItemBuilder
+from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import bibfn_return_series, bibfn_bm_series # NEW
 from btlight.backtesting.backtest_service import BacktestService
 from btlight.backtesting.backtest import Backtest
 
@@ -144,7 +140,7 @@ optimization_item_builders = {
     'bm_series': OptimizationItemBuilder(
         bibfn=bibfn_bm_series,
         width=256 * 3,
-        align=False,
+        align=True,
         name='bm_series',
     ),
 }
@@ -242,7 +238,7 @@ bs.data['bm_series_1.3x'] = bs.data['bm_series'] * 1.3
 optimization_item_builders['bm_series'] = OptimizationItemBuilder(
     bibfn=bibfn_bm_series,
     width=256 * 3,
-    align=False,
+    align=True,
     name='bm_series_1.3x',
 )
 
