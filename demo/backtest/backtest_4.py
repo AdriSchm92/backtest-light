@@ -82,8 +82,8 @@ WIDTH_3Y = 365 * 3       # Notice that we use 365 days bcs the dataset also cont
 
 
 # Load market and jkp data from parquet files
-market_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "market_data.parquet"))
-jkp_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "jkp_data.parquet"))
+market_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "market_data_qpmwp.parquet"))
+jkp_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "jkp_data_qpmwp.parquet"))
 
 
 # Inspect the data
@@ -129,7 +129,6 @@ jkp_data_dates = (
 
 # Inspect the distribution of the dates across the week for both datasets
 market_data_dates.dayofweek.value_counts().sort_index()
-jkp_data_dates = pd.to_datetime(jkp_data_dates) # Convert JKP dates from object to datetime format, as required by the .dayofweek attribute.
 jkp_data_dates.dayofweek.value_counts().sort_index()
 # --> market data contains only trading days, while jkp data contains all calendar days (including weekends and holidays)
 
@@ -301,11 +300,11 @@ bt_mv = Backtest()
 # Run the backtest
 bt_mv.run(bs=bs)
 
-# # Save the backtest as a .pickle file
-# bt_mv.save(
-#     path=SAVE_PATH,
-#     filename='demo_backtest_4_mv.pickle' # <change this to your desired filename>
-# )
+# Save the backtest as a .pickle file
+bt_mv.save(
+    path=SAVE_PATH,
+    filename='demo_backtest_4_mv.pickle' # <change this to your desired filename>
+)
 
 
 # Manually check how many companies are affected by the NA filter
@@ -436,11 +435,11 @@ bt_ls = Backtest()
 # Run the backtest
 bt_ls.run(bs=bs)
 
-# # Save the backtest as a .pickle file
-# bt_ls.save(
-#     path=SAVE_PATH,
-#     filename='demo_backtest_4_ls.pickle' # <change this to your desired filename>
-# )
+# Save the backtest as a .pickle file
+bt_ls.save(
+    path=SAVE_PATH,
+    filename='demo_backtest_4_ls.pickle' # <change this to your desired filename>
+)
 
 
 
