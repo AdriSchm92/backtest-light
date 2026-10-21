@@ -31,25 +31,21 @@ import pandas as pd
 
 
 # Add the project root directory to Python path
-project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+project_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 src_path = os.path.join(project_root, 'src')
 sys.path.append(project_root)
 sys.path.append(src_path)
 
 # Local modules imports
-from helper_functions import load_data_msci
-from estimation.covariance import Covariance
-from estimation.expected_return import ExpectedReturn
-from optimization.constraints import Constraints
-from optimization.optimization import MeanVariance
-from backtesting.backtest import Backtest                  # NEW
-from backtesting.backtest_service import BacktestService   # NEW
-from backtesting.backtest_item_builder.bib_classes import (
-    OptimizationItemBuilder,                               # NEW
-)
-from backtesting.backtest_item_builder_functions import (
-    bibfn_return_series,                                   # NEW
-)
+from btlight.helper_functions import load_data_msci
+from btlight.estimation.covariance import Covariance
+from btlight.estimation.expected_return import ExpectedReturn
+from btlight.optimization.constraints import Constraints
+from btlight.optimization.optimization import MeanVariance
+from btlight.backtesting.backtest import Backtest # NEW
+from btlight.backtesting.backtest_service import BacktestService # NEW
+from btlight.backtesting.backtest_item_builder.bib_classes import OptimizationItemBuilder # NEW
+from btlight.backtesting.backtest_item_builder.bibfn_optimization_data import bibfn_return_series # NEW
 
 
 
@@ -60,7 +56,7 @@ from backtesting.backtest_item_builder_functions import (
 # --------------------------------------------------------------------------
 
 N = 10
-data = load_data_msci(path='../data/', n=N)
+data = load_data_msci(path=os.path.join(project_root, 'data'), n=N)
 data
 
 
