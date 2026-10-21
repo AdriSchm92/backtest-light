@@ -129,6 +129,7 @@ jkp_data_dates = (
 
 # Inspect the distribution of the dates across the week for both datasets
 market_data_dates.dayofweek.value_counts().sort_index()
+jkp_data_dates = pd.to_datetime(jkp_data_dates) # Convert JKP dates from object to datetime format, as required by the .dayofweek attribute.
 jkp_data_dates.dayofweek.value_counts().sort_index()
 # --> market data contains only trading days, while jkp data contains all calendar days (including weekends and holidays)
 
@@ -177,20 +178,21 @@ rebdates
 data = BacktestData()
 data.market_data = market_data_ffill  # notice that we use the forward filled market data here
 data.jkp_data = jkp_data
-data.bm_series = load_data_spi(path='../data/')
+data.bm_series = load_data_spi(path=os.path.join(project_root, 'data'))
 
 
 
 # Helper methods of class BacktestDatathat extract certain columns from
 # the data objects from long format to wide format
+# ?? → Shows documentation and source code, if available (Important: This syntax works in IPython/Jupyter, but not in regular Python scripts (.py).)
 
-??data.get_return_series
+# ??data.get_return_series
 data.get_return_series()
 
-??data.get_volume_series
+# ??data.get_volume_series
 data.get_volume_series()
 
-??data.get_characteristic_series
+# ??data.get_characteristic_series
 data.get_characteristic_series(
     field='qmj',
 )
