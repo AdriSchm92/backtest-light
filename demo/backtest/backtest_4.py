@@ -82,8 +82,8 @@ WIDTH_3Y = 365 * 3       # Notice that we use 365 days bcs the dataset also cont
 
 
 # Load market and jkp data from parquet files
-market_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "market_data_qpmwp.parquet"))
-jkp_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "jkp_data_qpmwp.parquet"))
+market_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "market_data_ms.parquet"))
+jkp_data = pd.read_parquet(os.path.join(PATH_TO_DATA, "jkp_data_ms.parquet"))
 
 
 # Inspect the data
@@ -303,9 +303,9 @@ bt_mv.run(bs=bs)
 # Save the backtest as a .pickle file
 bt_mv.save(
     path=SAVE_PATH,
-    filename='demo_backtest_4_mv.pickle' # <change this to your desired filename>
+    filename='demo_backtest_4_mv.pkl' # <change this to your desired filename>
 )
-
+# mv = mean-variance portfolio
 
 # Manually check how many companies are affected by the NA filter
 return_series = bs.data.get_return_series(
@@ -438,9 +438,9 @@ bt_ls.run(bs=bs)
 # Save the backtest as a .pickle file
 bt_ls.save(
     path=SAVE_PATH,
-    filename='demo_backtest_4_ls.pickle' # <change this to your desired filename>
+    filename='demo_backtest_4_ls.pkl' # <change this to your desired filename>
 )
-
+# ls = long-short portfolio
 
 
 
@@ -453,11 +453,11 @@ bt_ls.save(
 
 # Laod backtests from pickle
 bt_mv = load_pickle(
-    filename='demo_backtest_4_mv.pickle',
+    filename='demo_backtest_4_mv.pkl',
     path=SAVE_PATH,
 )
 bt_ls = load_pickle(
-    filename='demo_backtest_4_ls.pickle',
+    filename='demo_backtest_4_ls.pkl',
     path=SAVE_PATH,
 )
 
