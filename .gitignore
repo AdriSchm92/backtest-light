@@ -169,6 +169,7 @@ cython_debug/
 # data files
 *.parquet
 *.csv
+*.gz
 
 # Excalidraw
 *.excalidraw
