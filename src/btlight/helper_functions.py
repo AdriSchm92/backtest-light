@@ -3,8 +3,8 @@
 ############################################################################
 
 # --------------------------------------------------------------------------
-# Cyril Bachelard
-# This version:     13.04.2026
+# Cyril Bachelard/Adrian Schmidli
+# This version:     24.12.2026
 # First version:    18.01.2025
 # --------------------------------------------------------------------------
 
@@ -29,7 +29,8 @@ def load_data_msci(path: Optional[str] = None, n: int = 24) -> dict[str, pd.Data
     for MSCI country indices and for the MSCI World index.
     '''
 
-    path = os.path.join(os.getcwd(), f'data{os.sep}') if path is None else path
+    path = os.path.join(os.path.dirname(os.getcwd()), f"data{os.sep}") if path is None else path
+    # If path is None, it defaults to a 'data' directory one level up from the current working directory.
 
     # Load msci country index return series
     df = pd.read_csv(os.path.join(path, 'msci_country_indices.csv'),
@@ -57,7 +58,8 @@ def load_data_spi(path: Optional[str] = None) -> pd.Series:
     Loads daily total return series of the swiss performance index
     '''
 
-    path = os.path.join(os.getcwd(), f'data{os.sep}') if path is None else path
+    path = os.path.join(os.path.dirname(os.getcwd()), f"data{os.sep}") if path is None else path
+    # If path is None, it defaults to a 'data' directory one level up from the current working directory.
 
     # Load swiss performance index return series
     df = pd.read_csv(os.path.join(path, 'spi_index.csv'),
@@ -70,6 +72,26 @@ def load_data_spi(path: Optional[str] = None) -> pd.Series:
 
 
 
+def load_data_STOXX_Europe_600_USD(path: Optional[str] = None) -> pd.Series:
+
+    '''
+    Loads daily total return series of the STOXX Europe 600 USD index
+    '''
+
+    path = os.path.join(os.path.dirname(os.getcwd()), f"data{os.sep}") if path is None else path
+    # If path is None, it defaults to a 'data' directory one level up from the current working directory.
+
+    # Load swiss performance index return series
+    df = pd.read_csv(os.path.join(path, 'benchmark_data_ms_final_relevant_period.csv'),
+                        index_col=0,
+                        header=0,
+                        parse_dates=True, # parse_dates=True is used to automatically convert the index column to datetime format
+                        date_format='%d/%m/%Y')
+    df.index = pd.DatetimeIndex(df.index)
+    return df.squeeze() # squeeze() is used to convert the DataFrame to a Series if it has only one column.
+
+
+
 def load_jkp_factor_series(path: Optional[str] = None) -> dict[str, pd.DataFrame]:
 
     '''
@@ -77,10 +99,10 @@ def load_jkp_factor_series(path: Optional[str] = None) -> dict[str, pd.DataFrame
     for MSCI country indices and for the MSCI World index.
     '''
 
-    path = os.path.join(os.getcwd(), f'data{os.sep}') if path is None else path
+    path = os.path.join(os.path.dirname(os.getcwd()), f"data{os.sep}") if path is None else path
+    # If path is None, it defaults to a 'data' directory one level up from the current working directory.
 
     # Load msci country index return series
-    
     df = pd.read_csv(
         os.path.join(path, 'jkp_factor_series_che_eqw.csv'),
         index_col=0,
