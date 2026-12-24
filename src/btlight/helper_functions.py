@@ -73,11 +73,16 @@ def load_data_spi(path: Optional[str] = None) -> pd.Series:
 
 
 
-def load_data_STOXX_Europe_600_USD(path: Optional[str] = None) -> pd.Series:
-
-    '''
-    Loads daily total return series of the STOXX Europe 600 USD index
-    '''
+def load_data_STOXX_Europe_600_USD(
+    path: Optional[str] = None,
+    return_type: str = "tr"
+) -> pd.Series:
+    
+    """
+    Loads the daily return series of the STOXX Europe 600 USD index.
+    By default, the total return series (tr) is loaded.
+    Alternatively, the price return series (pr) can be selected.
+    """
 
     path = os.path.join(os.path.dirname(os.getcwd()), f"data{os.sep}") if path is None else path
     # If path is None, it defaults to a 'data' directory one level up from the current working directory.
@@ -88,9 +93,17 @@ def load_data_STOXX_Europe_600_USD(path: Optional[str] = None) -> pd.Series:
                         header=0,
                         parse_dates=True, # parse_dates=True is used to automatically convert the index column to datetime format
                         date_format='%d/%m/%Y')
+    
+    # Convert the index to datetime format and sort it chronologically
     df.index = pd.DatetimeIndex(df.index)
     df = df.sort_index()
-    return df.squeeze() # squeeze() is used to convert the DataFrame to a Series if it has only one column.
+
+    # Validate the requested column
+    if return_type not in ["pr", "tr"]:
+        raise ValueError("return type must be 'pr' or 'tr'.")
+
+    # Return the requested index series
+    return df[return_type] # Selecting a single column from the DataFrame directly returns a pd.Series, so no additional conversion using .squeeze() is required
 
 
 
@@ -130,6 +143,7 @@ def align_market_data_with_jkp_data(
     market_data: pd.DataFrame,
     jkp_data: pd.DataFrame
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
+    
     """
     Aligns market data with JKP data by forward filling missing market data for dates present in JKP data.
 
@@ -194,6 +208,7 @@ def to_numpy(data: Optional[Union[np.ndarray, pd.DataFrame, pd.Series]]) -> Opti
 
 
 def simulate_correlated_gbm(mu, sigma, T=252, S0=None, random_seed=None) -> pd.DataFrame:
+
     """
     Simulate one path of correlated geometric Brownian motions.
 
