@@ -68,6 +68,7 @@ def load_data_spi(path: Optional[str] = None) -> pd.Series:
                         parse_dates=True,
                         date_format='%d/%m/%Y')
     df.index = pd.DatetimeIndex(df.index)
+    df = df.sort_index()
     return df.squeeze()
 
 
@@ -88,6 +89,7 @@ def load_data_STOXX_Europe_600_USD(path: Optional[str] = None) -> pd.Series:
                         parse_dates=True, # parse_dates=True is used to automatically convert the index column to datetime format
                         date_format='%d/%m/%Y')
     df.index = pd.DatetimeIndex(df.index)
+    df = df.sort_index()
     return df.squeeze() # squeeze() is used to convert the DataFrame to a Series if it has only one column.
 
 
