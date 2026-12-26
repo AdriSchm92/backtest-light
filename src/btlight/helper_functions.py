@@ -89,7 +89,7 @@ def load_data_STOXX_Europe_600_USD(
 
     # Load swiss performance index return series
     df = pd.read_csv(os.path.join(path, 'benchmark_data_ms_final_relevant_period.csv'),
-                        index_col=0,
+                        index_col=0, # Restores the date column as the index, since CSV files do not preserve the preprocessed index structure.
                         header=0,
                         parse_dates=True, # parse_dates=True is used to automatically convert the index column to datetime format
                         date_format='%d/%m/%Y')
